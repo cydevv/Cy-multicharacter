@@ -1,2 +1,3 @@
-# Cy-multicharacter
-[FREE] FiveM Script | Multicharacter + Ui Script | CY Development
+[FREE] FiveM Script | Multicharacter | CY Development
+
+Made By : mr6_

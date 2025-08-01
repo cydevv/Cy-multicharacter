@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.5.0/css/pro.min.css">
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <div class="Logo" style="display: none;">
+      <img src="assets/Logo.png" alt="Logo">
+  </div>
+    <div class="tebex-integration" style="display: none">
+      <div class="header-of-tebex">
+        <h1>Tebex Transaction Code</h1>
+        <p>
+          Enter your transaction code, lorem ipsum simply dummy text. <br />
+          &nbsp;<span style="text-align: center; color: rgba(174, 227, 63, 1)"
+            >(Press escape for exit.)</span
+          >
+        </p>
+      </div>
+      <input
+        type="text"
+        placeholder="tbx-23dasd230ad23292jsda"
+        name="tebex-code"
+      />
+      <button class="confirm-buying">Confirm</button>
+    </div>
+    <div class="delete-confirmation" style="display: none">
+      <div class="header-of-input">
+        <h1>Character deletion</h1>
+        <p>
+          Are you sure you want too delete this character ?<br />
+          &nbsp;<span style="text-align: center; color: rgb(214, 13, 13)"
+            >(This action is irreversible.)</span
+          >
+        </p>
+      </div>
+      <div class="button-container">
+        <button class="confirm-delete">Confirm</button>
+        <button class="cancel-delete">Cancel</button>
+      </div>
+      
+    </div>
+    <div class="character-slot-contain">
+    </div>
+    <div class="spawn-ui-contain" style="display: none">
+      <div class="header-spawn">
+        <h1>Choose</h1>
+        <p>Spawn point</p>
+      </div>
+
+      <div class="spawn-locations-list">
+       
+      </div>
+      <div class="join-btn" id="spawn-play">
+        Play
+        <div class="border-circles">
+          <div class="main-border-circle">
+            <div class="mid-border-circle">
+              <div class="small-border-circle">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="main-contain" style="display: none">
+      <div class="stats-panel" id="stats-panel">
+        <div class="stat-container">
+            <div class="label">Name</div>
+            <div class="value" id="fullname">nil</div>
+        </div>
+        <div class="stat-container">
+            <div class="label">Birthday</div>
+            <div class="value" id="birthdate">Birthday</div>
+        </div>
+        <div class="stat-container">
+          <div class="label">Sex</div>
+          <div class="value" id="sex">nil</div>
+      </div>
+      <div class="stat-container">
+        <div class="label">Nationality</div>
+        <div class="value" id="nationality">palastine</div>
+    </div>
+        <div class="stat-container">
+            <div class="label">Job</div>
+            <div class="value" id="job">nil</div>
+        </div>
+        <div class="stat-container">
+            <div class="label">Cash </div>
+            <div class="value" id="cash">1010</div>
+        </div>
+        <div class="stat-container">
+          <div class="label">Bank</div>
+          <div class="value" id="bank">3050</div>
+      </div>
+    </div>
+      <div class="buttons-actions-play-delete">
+        <div class="join-btn" id="play-game">
+          <i class="fa-solid fa-play"></i>
+        </div>
+        <div class="border-circles">
+          <div class="main-border-circle">
+                <i class="fa-solid fa-x"></i>
+              </div>
+        </div>
+        <div class="join-btn" id="delete-char">
+          Delete Char
+          <div class="border-circles">
+            <div class="main-border-circle">
+              <div class="mid-border-circle">
+                <div class="small-border-circle">
+                  <i class="fa-solid fa-trash"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="adddds">
+        <div class="squaretraingal"></div>
+      <div class="lineeee"></div>
+    </div>
+    </div>
+    <div class="create-char-contain" style="display: none">
+      <div class="inputs-container">
+        <div class="jaber-container row">
+            <div class="input-wrapper">
+                <span class="input-label">First Name:</span>
+                <input
+                type="text"
+                id="name"
+                name="name"
+                class="input-field short"
+                oninput="validateEnglishInput(this)"
+              />
+            </div>
+            <div class="input-wrapper">
+                <span class="input-label">Surname:</span>
+                <input
+                type="text"
+                id="surname"
+                name="surname"
+                class="input-field short"
+                oninput="validateEnglishInput(this)"
+              />
+            </div>
+        </div>
+        <div class="jaber-container" id="nation-context">
+          <div class="input-wrapper">
+            <span class="input-label">Nationality:</span>
+          <div class="location" id="nation-text">Nationality</div>
+        </div>
+          <div class="context-menu" style="display: none">
+            <div class="search-by-name">
+              <input type="text" id="search-inp" placeholder="Search by name" />
+              <img
+                src="assets/search.png"
+                alt=""
+                style="left: 0; top: 0; position: relative"
+              />
+            </div>
+            <div class="places-row">
+              <!-- <div class="select-nation" data-selected="true">
+                            Afghan
+                            <img src="assets/selected.png" alt="" style="left: 0; top: 0; position: relative;">
+                        </div> -->
+              <!-- <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div>
+                        <div class="select-nation">Afghan</div> -->
+            </div>
+          </div>
+        </div>
+        <div class="jaber-container row">
+            <div class="gender-container">
+              <div class="gender-row">
+                <div class="female gn" data-selected="false" data-type="female">
+                  <span class="gender-label">Female</span>
+                  <img
+                    style="position: relative; top: 0; right: 0"
+                    src="assets/female.png"
+                    alt="Female"
+                  />
+                </div>
+                <div class="male gn" data-selected="false" data-type="male">
+                  <span class="gender-label">Male</span>
+                  <img
+                    style="position: relative; top: 0; right: 0"
+                    src="assets/male.png"
+                    alt="Male"
+                  />
+                </div>
+              </div>
+              
+              
+            <div class="input-wrapper">
+                <span class="input-label">Birthdate:</span>
+                <input type="date" id="birthdate" name="birthdate" class="input-field short"  style="width: 120%;"/>
+            </div>
+        </div>
+    </div>
+      <div class="create-btn" id="create-char">
+        <span class="create-new-char-text"><i class="fa-solid fa-plus"></i>CREATE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      function validateEnglishInput(input) {
+        input.value = input.value.replace(/[^a-zA-Z\s]/g, '');
+      }
+    </script>
+  </body>
+</html>
